@@ -140,7 +140,12 @@ with a general scientific Python stack from conda-forge:
 - **Jupyter:** jupyterlab, ipykernel, ipywidgets
 - **Utilities:** tqdm, pip
 
-Python is pinned to 3.13. If `~/miniforge3` doesn't exist yet, the script
+Python is pinned to 3.14, the newest version every package has builds
+for: scikit-image has no Python 3.15 build yet. Each package also has a
+minimum version (its current minor release as of November 2026), so the
+solver can't fall back to old releases. Raise them now and then.
+
+If `~/miniforge3` doesn't exist yet, the script
 first installs [Miniforge](https://github.com/conda-forge/miniforge) there
 from the official installer, after checking its checksum. On a re-run it
 updates the existing env in place: packages newly added to the file get
