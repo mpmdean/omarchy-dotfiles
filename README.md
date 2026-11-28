@@ -189,6 +189,32 @@ later still and would force 6 px, so the script switches it back to
 `theme` if it's on. `omarchy hyprland corners sharp` still gives square
 corners.
 
+## Monitor layout (`data/monitors/`)
+
+The [hyprmoncfg](https://github.com/crmne/omarchy-hyprmoncfg) profile
+`home`: the laptop panel (eDP-1) and the Samsung LS37D70xE 37" 4K
+monitor (DP-1), both at **scale 2**. Scale 1 makes text far too small
+on the 4K Samsung. The Samsung sits at `1440x0` and the laptop panel
+right of it at `3360x120`, bottoms lined up. Positions are in scaled
+pixels (resolution / scale), and the mouse only crosses where two
+screens share an edge. So the laptop has to start exactly where the
+Samsung ends (1440 + 3840 / 2 = 3360), and their heights have to
+overlap: the Samsung spans y 0–1080 and the laptop y 120–1080. Changing
+a scale changes these sizes, so check the positions again afterwards.
+
+`scripts/set-monitors.sh` copies the profile files into
+`~/.config/hyprmoncfg/profiles/` and, when every display in the profile
+is plugged in, applies it with `hyprmoncfg apply`. Otherwise
+`hyprmoncfgd` applies it when they're connected. It needs hyprmoncfg
+from `install-extras`.
+
+To change the layout, edit it with `hyprmoncfg tui` (or the scale keys,
+Super + / and Super + Alt + /), then copy the profile back:
+
+```bash
+cp ~/.config/hyprmoncfg/profiles/home.{json,lua,conf} data/monitors/
+```
+
 ## Boot screen (`data/plymouth.txt`)
 
 `scripts/set-plymouth.sh` sets the Plymouth boot screen with
