@@ -1,0 +1,5 @@
+# Printers added to CUPS with driverless IPP Everywhere (no vendor driver).
+# Format: <queue-name>|<device-uri>|<description>|<location>|<options>
+# Options are space-separated key=value pairs set as the printer's
+# system-wide defaults. The first printer listed becomes the default printer.
+HP_Color_LaserJet_M554|ipp://130.199.126.27/ipp/print|HP Color LaserJet M554|130.199.126.27|PageSize=Letter Duplex=DuplexNoTumble sides-default=two-sided-long-edge

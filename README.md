@@ -223,6 +223,27 @@ Super + / and Super + Alt + /), then copy the profile back:
 cp ~/.config/hyprmoncfg/profiles/home.{json,lua,conf} data/monitors/
 ```
 
+## Printers (`data/printers.txt`)
+
+Adds the office **HP Color LaserJet M554** at `130.199.126.27` to CUPS
+and makes it the default printer. It prints **double-sided** (long-edge)
+on Letter paper by default. Print one-sided with
+`lp -o sides=one-sided file.pdf` or in an app's print dialog.
+
+`scripts/set-printers.sh` adds each printer with
+`lpadmin -m everywhere` (driverless IPP Everywhere, so no HP driver
+package), and sets the options as system-wide defaults so every app uses
+them. It needs sudo. Printers already set up with the same address and
+options are skipped. IPP Everywhere reads the printer's capabilities when
+the queue is created, so the printer must be reachable at that moment. If
+it isn't (off-site without the VPN), the step skips it; re-run
+`./install.sh set-printers` later.
+
+To add another printer, add a
+`queue-name|device-uri|description|location|options` line. The first
+printer listed becomes the default. To check the address a printer uses,
+run `ipptool -tv ipp://<ip>/ipp/print get-printer-attributes.test`.
+
 ## Boot screen (`data/plymouth.txt`)
 
 `scripts/set-plymouth.sh` sets the Plymouth boot screen with
