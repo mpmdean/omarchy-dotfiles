@@ -37,6 +37,8 @@ Desktop launchers added with `omarchy-webapp-install`:
 - **Outlook** - Microsoft 365 mail at `https://outlook.office.com/mail/`,
   bound to `SUPER + SHIFT + E` (replacing the default HEY Email binding).
 - **Gmail** - Google mail at `https://mail.google.com/` (no keybinding).
+- **Workday** - BNL Workday at
+  `https://www.myworkday.com/wday/authgwy/bnl/login.htmld` (no keybinding).
 
 Add more with a `Name|url|icon-url|keybinding` line (keybinding optional; icons from
 [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) work well).

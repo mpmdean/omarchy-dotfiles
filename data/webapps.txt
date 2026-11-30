@@ -5,3 +5,4 @@
 
 Outlook|https://outlook.office.com/mail/|https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/microsoft-outlook.png|SUPER + SHIFT + E
 Gmail|https://mail.google.com/|https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gmail.png|
+Workday|https://www.myworkday.com/wday/authgwy/bnl/login.htmld|https://www.myworkday.com/apple-touch-icon.png|
