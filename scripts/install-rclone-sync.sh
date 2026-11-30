@@ -30,6 +30,11 @@ while IFS='|' read -r -u3 name mode src dest interval; do
 
   echo "  - $name: $src <-> $dest ($mode, every $interval)"
 
+  # macOS .app bundles: iCloud reports one size but serves different bytes
+  # (the bundle gets packed on download), so rclone sees every one as
+  # "corrupted on transfer" and bisync aborts. Leave them out.
+  excludes=(--exclude "*.app" --exclude "*.app/**")
+
   case "$mode" in
     bisync)
       # --recover: pick up after an interrupted run without a full resync.
@@ -37,9 +42,9 @@ while IFS='|' read -r -u3 name mode src dest interval; do
       # --max-lock: a crashed run's lock file expires instead of blocking forever.
       # --backup-dir2: local files bisync deletes/overwrites go here first.
       cmd=(bisync "$src" "$dest" --recover --resilient --max-lock 2m
-        --create-empty-src-dirs --backup-dir2 "$backup" --log-level INFO) ;;
+        --create-empty-src-dirs --backup-dir2 "$backup" --log-level INFO "${excludes[@]}") ;;
     sync)
-      cmd=(sync "$src" "$dest" --backup-dir "$backup" --log-level INFO) ;;
+      cmd=(sync "$src" "$dest" --backup-dir "$backup" --log-level INFO "${excludes[@]}") ;;
     *)
       echo "    unknown mode '$mode' (want bisync or sync) - skipping $name" >&2
       continue ;;

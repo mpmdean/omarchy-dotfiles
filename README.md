@@ -265,6 +265,8 @@ ways** with [rclone bisync](https://rclone.org/bisync/), re-syncing every
 - **Re-authenticating:** Apple's trust token expires after about 30 days.
   When it does, a failed sync shows a desktop notification. Fix it with
   `rclone config reconnect icloud:`.
+- **macOS `.app` bundles are skipped.** iCloud serves them with a
+  different size than it reports, which makes bisync abort.
 - Logs: `journalctl --user -u rclone-sync-icloud-documents`. Sync now:
   `systemctl --user start rclone-sync-icloud-documents`.
 
