@@ -4,3 +4,4 @@
 # ~/.config/hypr/bindings.lua with o.rebind, replacing any default on that key.
 
 Outlook|https://outlook.office.com/mail/|https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/microsoft-outlook.png|SUPER + SHIFT + E
+Gmail|https://mail.google.com/|https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gmail.png|
