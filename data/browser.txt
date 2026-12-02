@@ -1,0 +1,3 @@
+# Default browser, set via `omarchy-default-browser <name>` (installs it if missing).
+# One of: chromium, chrome, brave, brave-origin, edge, firefox, zen
+chrome

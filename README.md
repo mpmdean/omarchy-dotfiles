@@ -180,6 +180,16 @@ Note this doesn't touch `~/.config/mimeapps.list`, so double-clicking a text
 file in the file manager still opens whatever's set there (currently
 Neovim) - that's a separate, GUI-level default not covered by this repo yet.
 
+## Default browser (`data/browser.txt`)
+
+Sets the default browser to **Google Chrome** with
+`omarchy-default-browser`, which installs it first if it's missing and
+points `omarchy-launch-browser` and the `http`/`https`/`text/html`
+handlers in `~/.config/mimeapps.list` at it. Web apps (Outlook, Gmail, ...)
+open in it too, since it's Chromium-based. Change `data/browser.txt` to
+switch it (one of `chromium`, `chrome`, `brave`, `brave-origin`, `edge`,
+`firefox`, `zen`).
+
 ## World Clock cities (`data/world-clock.json`)
 
 Sets the cities in the World Clock bar widget (`omarchy.elsewhen`, in the
@@ -336,7 +346,7 @@ DUO second-factor prompt) or disconnects.
 `scripts/set-dictation.sh` applies the three fixes below from
 `data/dictation.txt`: the Superwhisper shortcuts (hold **Right Ctrl**;
 the toggle shortcut stays `Ctrl+Alt+Space`), the input-method flag lines
-for Chromium and VS Code (only lines that are missing get appended), and the
+for Chromium, Chrome and VS Code (only lines that are missing get appended), and the
 Magic Keyboard remap. The remap goes in a block marked
 `omarchy-dotfiles: dictation keyboard remap` in `~/.config/hypr/input.lua`
 and is replaced on re-runs. The Magic Keyboard's Hyprland name includes its
@@ -357,8 +367,9 @@ didn't reliably land either.
 
 **1. Turn on the Wayland input method in Chromium/Electron:**
 
-- `~/.config/chromium-flags.conf` (covers Chromium and every webapp,
-  including Outlook): append
+- `~/.config/chromium-flags.conf` and `~/.config/chrome-flags.conf`
+  (cover Chromium, Chrome and every webapp, including Outlook, which run in
+  whichever of the two is the default browser): append
   ```
   --enable-wayland-ime
   --wayland-text-input-version=3

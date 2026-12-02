@@ -4,10 +4,12 @@
 shortcut|hold|RightControl
 shortcut|toggle|Ctrl+Alt+Space
 #
-# Lines added to ~/.config/<file> so Chromium, its web apps and VS Code
+# Lines added to ~/.config/<file> so Chromium, Chrome, their web apps and VS Code
 # accept text from the Wayland input method: flag|<file>|<line>
 flag|chromium-flags.conf|--enable-wayland-ime
 flag|chromium-flags.conf|--wayland-text-input-version=3
+flag|chrome-flags.conf|--enable-wayland-ime
+flag|chrome-flags.conf|--wayland-text-input-version=3
 flag|code-flags.conf|--ozone-platform=wayland
 flag|code-flags.conf|--enable-wayland-ime
 flag|code-flags.conf|--wayland-text-input-version=3

@@ -24,7 +24,7 @@ else
   echo "  - superwhisper not installed; skipping shortcuts (install with: omarchy install dictation superwhisper)"
 fi
 
-# 2. Input-method flags for Chromium and VS Code
+# 2. Input-method flags for Chromium, Chrome and VS Code
 while IFS='|' read -r _ file line; do
   path="$HOME/.config/$file"
   if [[ -f $path ]] && grep -qxF -- "$line" "$path"; then
