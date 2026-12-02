@@ -109,6 +109,20 @@ directly, delete `.claude/` from it before it sits under `~`.
   built-in math, and incremental compilation. Plain pacman package from
   `extra`, no plugin. `typst compile file.typ` builds a PDF, and
   `typst watch file.typ` rebuilds on every save.
+- **ttf-ms-fonts** - the Microsoft core TrueType fonts (Arial, Times New
+  Roman, Courier New, Verdana, Georgia, Trebuchet, ...), so Office
+  documents and web pages render with the fonts they were written for.
+  Installed from the AUR, no plugin.
+- **[MuPDF tools](https://mupdf.com/)** - the `mutool` command-line
+  utility for rendering, converting, merging, cleaning and extracting from
+  PDFs (`mupdf-tools` from `extra`), no plugin.
+- **[Inkscape](https://inkscape.org/)** - vector graphics (SVG) editor,
+  also handy for editing PDF figures. Plain pacman package from `extra`,
+  no plugin.
+- **[Piper](https://github.com/OHF-Voice/piper1-gpl)** - fast, local
+  neural text-to-speech. Installed from the AUR (`piper-tts`), no plugin.
+  Voices are downloaded separately
+  (`python3 -m piper.download_voices en_US-lessac-medium`).
 
 Add more tools by appending a line to `data/extras.txt`
 (`name|pacman-package|plugin-git-url|plugin-id|user-service|description`;

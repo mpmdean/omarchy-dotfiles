@@ -15,3 +15,7 @@ python-pip|python-pip||||pip, the Python package installer
 git|git||||Git version control
 git-lfs|git-lfs||||Git Large File Storage, for repos that keep big binary assets (e.g. .blend files); its filters are registered in ~/.gitconfig after install
 typst|typst||||Typst: markup-based typesetting system for the sciences (a faster, simpler alternative to LaTeX)
+ttf-ms-fonts|ttf-ms-fonts||||Microsoft core TrueType fonts (Arial, Times New Roman, Courier New, Verdana, Georgia, ...) so Office documents and web pages render with their intended fonts
+mupdf-tools|mupdf-tools||||MuPDF command-line tools (mutool): render, convert, merge, clean and extract from PDFs
+inkscape|inkscape||||Inkscape: vector graphics editor (SVG), also handy for editing PDF figures
+piper-tts|piper-tts||||Piper: fast, local neural text-to-speech engine (OHF-Voice/piper1-gpl); voices are downloaded separately
