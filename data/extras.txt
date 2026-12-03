@@ -18,7 +18,6 @@ typst|typst||||Typst: markup-based typesetting system for the sciences (a faster
 ttf-ms-fonts|ttf-ms-fonts||||Microsoft core TrueType fonts (Arial, Times New Roman, Courier New, Verdana, Georgia, ...) so Office documents and web pages render with their intended fonts
 mupdf-tools|mupdf-tools||||MuPDF command-line tools (mutool): render, convert, merge, clean and extract from PDFs
 inkscape|inkscape||||Inkscape: vector graphics editor (SVG), also handy for editing PDF figures
-piper-tts|piper-tts||||Piper: fast, local neural text-to-speech engine (OHF-Voice/piper1-gpl); voices are downloaded separately
 pt-fonts|ttf-paratype||||ParaType PT Sans, PT Serif and PT Mono (official ParaType release, OFL)
 fonts-office-compat|ttf-caladea ttf-croscore||||Metric-compatible stand-ins for Cambria (Caladea) and for Arial/Times/Courier (Arimo/Tinos/Cousine), alongside the already-installed Carlito (Calibri) and Liberation fonts
 fonts-sans|inter-font ttf-roboto ttf-opensans ttf-lato ttf-montserrat ttf-nunito ttf-fira-sans adobe-source-sans-fonts ttf-ibm-plex ttf-ubuntu-font-family||||Widely used sans-serif families: Inter, Roboto, Open Sans, Lato, Montserrat, Nunito, Fira Sans, Source Sans, IBM Plex, Ubuntu

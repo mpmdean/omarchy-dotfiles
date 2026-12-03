@@ -120,9 +120,11 @@ directly, delete `.claude/` from it before it sits under `~`.
   also handy for editing PDF figures. Plain pacman package from `extra`,
   no plugin.
 - **[Piper](https://github.com/OHF-Voice/piper1-gpl)** - fast, local
-  neural text-to-speech. Installed from the AUR (`piper-tts`), no plugin.
-  Voices are downloaded separately
-  (`python3 -m piper.download_voices en_US-lessac-medium`).
+  neural text-to-speech. Installed by `install-extras.sh` with
+  `uv tool install piper-tts` (upstream's PyPI release; the AUR package's
+  `python-pathvalidate` dependency no longer exists), giving a `piper`
+  command in `~/.local/bin`. Voices are downloaded separately
+  (`~/.local/share/uv/tools/piper-tts/bin/python -m piper.download_voices en_US-lessac-medium`).
 - **Fonts** - a broad set of commonly used font families, so documents,
   slides and web pages render with the fonts they were designed for. All
   from `extra` except PT, which comes from the AUR (`ttf-paratype`, built

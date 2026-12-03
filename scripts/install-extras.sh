@@ -11,6 +11,8 @@ echo "==> Installing extras"
 echo "    Note: Omarchy plugins run as unsandboxed code inside omarchy-shell."
 echo "    Only entries you've reviewed and trust belong in data/extras.txt."
 
+failed=()
+
 while IFS='|' read -r -u3 name pkg plugin_url plugin_id service desc; do
   [[ -z "$name" || "$name" == \#* ]] && continue
 
@@ -26,7 +28,13 @@ while IFS='|' read -r -u3 name pkg plugin_url plugin_id service desc; do
     if ((${#missing[@]} == 0)); then
       echo "    package(s) '$pkg' already installed"
     else
-      yay -S --needed "${missing[@]}"
+      # Don't let one broken package (e.g. an AUR dependency that vanished)
+      # stop every entry after it; report failures at the end instead.
+      if ! yay -S --needed "${missing[@]}"; then
+        echo "    !! failed to install: ${missing[*]}" >&2
+        failed+=("$name")
+        continue
+      fi
     fi
   fi
 
@@ -51,4 +59,24 @@ done 3<"$DATA_FILE"
 if command -v git-lfs &>/dev/null; then
   echo "  - git-lfs: registering global filters (git lfs install --skip-repo)"
   git lfs install --skip-repo
+fi
+
+# Piper text-to-speech, from upstream's PyPI release via uv (the AUR
+# piper-tts package depends on python-pathvalidate, which no longer exists
+# in the AUR or the repos). Installs the `piper` command into ~/.local/bin.
+if command -v uv &>/dev/null; then
+  if uv tool list 2>/dev/null | grep -q '^piper-tts '; then
+    echo "  - piper-tts: already installed (uv tool)"
+  else
+    echo "  - piper-tts: installing with uv tool install"
+    uv tool install piper-tts || failed+=("piper-tts")
+  fi
+else
+  echo "  - piper-tts: skipped, uv not found" >&2
+  failed+=("piper-tts")
+fi
+
+if ((${#failed[@]})); then
+  echo "==> Extras that failed: ${failed[*]}" >&2
+  exit 1
 fi
