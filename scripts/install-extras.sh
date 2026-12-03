@@ -17,10 +17,16 @@ while IFS='|' read -r -u3 name pkg plugin_url plugin_id service desc; do
   echo "  - $name: $desc"
 
   if [[ -n "$pkg" ]]; then
-    if pacman -Qq "$pkg" &>/dev/null; then
-      echo "    package '$pkg' already installed"
+    # The package field may list several space-separated packages.
+    read -ra pkgs <<<"$pkg"
+    missing=()
+    for p in "${pkgs[@]}"; do
+      pacman -Qq "$p" &>/dev/null || missing+=("$p")
+    done
+    if ((${#missing[@]} == 0)); then
+      echo "    package(s) '$pkg' already installed"
     else
-      yay -S "$pkg"
+      yay -S --needed "${missing[@]}"
     fi
   fi
 

@@ -123,10 +123,25 @@ directly, delete `.claude/` from it before it sits under `~`.
   neural text-to-speech. Installed from the AUR (`piper-tts`), no plugin.
   Voices are downloaded separately
   (`python3 -m piper.download_voices en_US-lessac-medium`).
+- **Fonts** - a broad set of commonly used font families, so documents,
+  slides and web pages render with the fonts they were designed for. All
+  from `extra` except PT, which comes from the AUR (`ttf-paratype`, built
+  from ParaType's official release):
+  - **PT Sans / PT Serif / PT Mono** (`ttf-paratype`)
+  - **Office stand-ins**: Caladea (Cambria) and Arimo/Tinos/Cousine
+    (Arial/Times/Courier), alongside the already-installed Carlito
+    (Calibri) and Liberation fonts (`ttf-caladea`, `ttf-croscore`)
+  - **Sans**: Inter, Roboto, Open Sans, Lato, Montserrat, Nunito, Fira
+    Sans, Source Sans, IBM Plex, Ubuntu
+  - **Serif**: Source Serif, Libertinus, Crimson Pro
+  - **Mono**: Roboto Mono, Fira Code/Mono, Source Code Pro, Cascadia Code,
+    Hack
+  - **Noto extras**: condensed and other widths (`noto-fonts-extra`)
 
 Add more tools by appending a line to `data/extras.txt`
 (`name|pacman-package|plugin-git-url|plugin-id|user-service|description`;
-leave the plugin/service fields empty for a plain package). Note that
+leave the plugin/service fields empty for a plain package; the package
+field may list several space-separated packages). Note that
 Omarchy plugins run as unsandboxed code inside `omarchy-shell` - only add
 ones you've reviewed.
 
