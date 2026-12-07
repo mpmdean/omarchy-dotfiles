@@ -1,0 +1,8 @@
+# Apps pinned to the Omarchy dock, one desktop id per line, in dock order.
+# A desktop id is the .desktop file name without ".desktop"
+# (see /usr/share/applications and ~/.local/share/applications).
+folio
+foot
+chromium
+Outlook
+com.microsoft.VSCode

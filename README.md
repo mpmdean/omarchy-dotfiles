@@ -207,6 +207,28 @@ open in it too, since it's Chromium-based. Change `data/browser.txt` to
 switch it (one of `chromium`, `chrome`, `brave`, `brave-origin`, `edge`,
 `firefox`, `zen`).
 
+## Dock pins (`data/dock-pinned.txt`)
+
+Pins these apps to the dock, in this order: **Folio**, **foot**,
+**Chromium**, **Outlook** (the web app) and **VS Code**.
+`scripts/set-dock-pins.sh` applies the list with
+`omarchy dock pinned <id>...`, which replaces the whole pin list, so apps
+pinned by hand but missing from the file get unpinned. It does nothing if
+the dock already has the same pins in the same order. It runs after the
+web app, extras and default editor steps, so Outlook and VS Code are
+installed first. An id with no launcher installed gets a warning but is
+still pinned, and shows in the dock once the app is installed.
+
+Each line is a desktop id: the `.desktop` file name without the extension,
+from `/usr/share/applications` or `~/.local/share/applications`. To update
+the file after changing pins in the dock, run:
+
+```bash
+omarchy dock pinned > data/dock-pinned.txt
+```
+
+That drops the comment lines at the top of the file, which is fine.
+
 ## World Clock cities (`data/world-clock.json`)
 
 Sets the cities in the World Clock bar widget (`omarchy.elsewhen`, in the
