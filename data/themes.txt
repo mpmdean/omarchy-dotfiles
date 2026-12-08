@@ -14,6 +14,7 @@ dayfox|https://github.com/defer/omarchy-dayfox-theme
 desert-gleam|https://github.com/avis3nna/desert-gleam
 forest-green|https://github.com/abhijeet-swami/omarchy-forest-green-theme
 forest-night|https://github.com/ForrestKnight/omarchy-forest-night-theme
+giants|https://github.com/dhh/omarchy-giants-theme
 gornergrat-station|https://gitlab.com/bhavabhuthi/omarchy-gornergrat-station-theme.git
 green-garden|https://github.com/kalk-ak/omarchy-green-garden-theme
 gruvbox-light|https://github.com/Kushal0924/omarchy-gruvbox-light-theme

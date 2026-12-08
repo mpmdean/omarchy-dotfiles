@@ -49,7 +49,7 @@ Community themes cloned into `~/.config/omarchy/themes/` via
 `omarchy-theme-install`, matching what's on this machine now:
 
 akaito, ayu-light, azure, corporate, dayfox, desert-gleam, forest-green,
-forest-night, gornergrat-station, green-garden, gruvbox-light, harbor,
+forest-night, giants, gornergrat-station, green-garden, gruvbox-light, harbor,
 infernium, jade-horse, latch, mapquest, milkmatcha-light, nz-forest,
 nz-mountains-and-lakes, osaka-tree, ozark, qianli, retro-stripes,
 roseofdune, sakura, seashells / seashells-light, snow, solarized-light,
