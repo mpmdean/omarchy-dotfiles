@@ -119,6 +119,14 @@ directly, delete `.claude/` from it before it sits under `~`.
 - **[Inkscape](https://inkscape.org/)** - vector graphics (SVG) editor,
   also handy for editing PDF figures. Plain pacman package from `extra`,
   no plugin.
+- **[Juliaup](https://github.com/JuliaLang/juliaup)** - the official
+  Julia version manager. Installed from the AUR as `juliaup` (built from
+  source with Rust), no plugin. It
+  provides the `julia` command; the first run downloads the current stable
+  release. `juliaup add 1.10` / `juliaup default 1.10` install and switch
+  versions, and `juliaup update` fetches new releases. Juliaup's
+  self-update is off for this system-wide install, so `yay` updates
+  Juliaup itself.
 - **[Piper](https://github.com/OHF-Voice/piper1-gpl)** - fast, local
   neural text-to-speech. Installed by `install-extras.sh` with
   `uv tool install piper-tts` (upstream's PyPI release; the AUR package's
